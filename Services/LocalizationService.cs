@@ -9,6 +9,8 @@ namespace WoodStreamPinger.Services;
 public sealed class LocalizationService : ILocalizationService
 {
     private static readonly Lazy<LocalizationService> _instance = new(() => new LocalizationService());
+    private static readonly string _appVersion =
+        $"Version {typeof(LocalizationService).Assembly.GetName().Version}";
     public static LocalizationService Instance => _instance.Value;
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -35,7 +37,7 @@ public sealed class LocalizationService : ILocalizationService
         // タイトル・ヘッダー
         ["App_Title"] = "WoodStream Pinger",
         ["App_Subtitle"] = "マルチホスト並行 Ping & リアルタイムネットワーク統計ツール",
-        ["App_Version"] = "Version 1.0.1.0",
+        ["App_Version"] = _appVersion,
 
         // ツールバー
         ["Toolbar_StartAll"] = "すべて開始",
@@ -140,7 +142,7 @@ public sealed class LocalizationService : ILocalizationService
         // Title & Header
         ["App_Title"] = "WoodStream Pinger",
         ["App_Subtitle"] = "Multi-Host Concurrent Ping & Real-Time Network Statistics Tool",
-        ["App_Version"] = "Version 1.0.1.0",
+        ["App_Version"] = _appVersion,
 
         // Toolbar
         ["Toolbar_StartAll"] = "Start All",
