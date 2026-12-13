@@ -1,11 +1,11 @@
 ; Inno Setup Script for WoodStreamPinger
 #define MyAppName "WoodStreamPinger"
 #define MyAppPublisher "WoodStream Project"
-#define MyAppURL "https://github.com/WoodStream/WoodStreamPinger"
+#define MyAppURL "https://github.com/tkizawa/WoodStreamPinger"
 #define MyAppExeName "WoodStreamPinger.exe"
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.1.0"
+  #define MyAppVersion "1.0.1.1"
 #endif
 
 #ifndef MyAppArch

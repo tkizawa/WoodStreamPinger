@@ -85,7 +85,22 @@ powershell -ExecutionPolicy Bypass -File .\build-installer.ps1 -Architecture all
 # 特定アーキテクチャのみ作成 (x64 または arm64)
 powershell -ExecutionPolicy Bypass -File .\build-installer.ps1 -Architecture x64
 ```
-生成されたインストーラは `.\Installer` フォルダに出力されます（例: `WoodStreamPinger_Setup_v1.0.1.0_x64.exe`、`WoodStreamPinger_Setup_v1.0.1.0_arm64.exe`）。
+生成されたインストーラは `.\Installer` フォルダに出力されます（例: `WoodStreamPinger_Setup_v1.0.1.1_x64.exe`、`WoodStreamPinger_Setup_v1.0.1.1_arm64.exe`）。
+
+### winget への公開手順
+
+1. 公開するコミットから x64 と arm64 のインストーラを作成し、GitHub Releases に同じバージョンの両ファイルを添付して公開します。公開後はファイルを差し替えないでください。
+2. クリーンなテスト環境で、各アーキテクチャのインストール、サイレントインストール（Inno Setup の `/VERYSILENT`）、起動、アップグレード、アンインストールを確認します。
+3. [WinGet-Create](https://github.com/microsoft/winget-create) をインストールし、公開した両インストーラの直接ダウンロード URL を渡してマニフェストを作成します。
+
+   ```powershell
+   winget install wingetcreate
+   wingetcreate new "<公開した x64 インストーラの URL>" "<公開した arm64 インストーラの URL>"
+   ```
+
+4. 対話画面でパッケージ ID（例: `WoodStream.WoodStreamPinger`）、バージョン、発行元（`WoodStream Project`）、名前（`WoodStreamPinger`）、ライセンス（`MIT`）、説明を確認します。インストーラー形式は `inno` とし、各 URL のアーキテクチャと SHA256 が公開ファイルと一致することを確認します。生成時の PR 提出は、ローカル検証前には選択しないでください。
+5. 生成されたマニフェストのディレクトリに対して `winget validate "<マニフェストのディレクトリ>"` を実行し、[Windows Sandbox でインストールを検証](https://learn.microsoft.com/windows/package-manager/package/repository#step-2-test-your-manifest-with-windows-sandbox)します。
+6. [提出手順](https://learn.microsoft.com/windows/package-manager/package/repository)に従い、マニフェストを `microsoft/winget-pkgs` に PR として提出します。審査・マージ後に winget カタログへ反映されます。公開 URL や SHA256 が確定するまでマニフェストは作成できません。
 
 ---
 
