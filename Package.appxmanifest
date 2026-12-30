@@ -5,19 +5,18 @@
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  xmlns:systemai="http://schemas.microsoft.com/appx/manifest/systemai/windows10"
-  IgnorableNamespaces="uap rescap systemai">
+  IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="B7D06132-DF2F-405E-A08E-C32CDB25FB86"
-    Publisher="CN=AppPublisher"
+    Name="57742TomokazuKizawa.WoodStreamPinger"
+    Publisher="CN=963B8572-7B10-48CC-9F90-46F0022D6A68"
     Version="1.0.1.0" />
 
   <mp:PhoneIdentity PhoneProductId="B7D06132-DF2F-405E-A08E-C32CDB25FB86" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>WoodStreamPinger</DisplayName>
-    <PublisherDisplayName>AppPublisher</PublisherDisplayName>
+    <DisplayName>WoodStream Pinger</DisplayName>
+    <PublisherDisplayName>Tomokazu Kizawa</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -35,8 +34,8 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="WoodStreamPinger"
-        Description="WoodStreamPinger"
+        DisplayName="WoodStream Pinger"
+        Description="WoodStream Pinger"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -48,6 +47,5 @@
 
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
-    <systemai:Capability Name="systemAIModels"/>
   </Capabilities>
 </Package>

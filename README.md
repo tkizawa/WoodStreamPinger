@@ -87,6 +87,21 @@ powershell -ExecutionPolicy Bypass -File .\build-installer.ps1 -Architecture x64
 ```
 生成されたインストーラは `.\Installer` フォルダに出力されます（例: `WoodStreamPinger_Setup_v1.0.1.0_x64.exe`、`WoodStreamPinger_Setup_v1.0.1.0_arm64.exe`）。
 
+### Microsoft Store 提出用パッケージの作成 (x64)
+
+通常のビルドや EXE インストーラの設定を変えずに、Store 提出用の MSIX を作成できます。
+
+```powershell
+dotnet build .\WoodStreamPinger.csproj -c Release -r win-x64 `
+  -p:Platform=x64 -p:WindowsPackageType=MSIX -p:GenerateAppxPackageOnBuild=true `
+  -p:UapAppxPackageBuildMode=StoreUpload -p:AppxBundle=Never `
+  -p:AppxPackageSigningEnabled=false -p:AppxSymbolPackageEnabled=false -p:SelfContained=true
+```
+
+`.\AppPackages` に生成された `.msixupload` を [Partner Center](https://partner.microsoft.com/dashboard) の対象アプリの **Packages** にアップロードします。Store が配布時に署名します。このコマンドで作成するパッケージにはクラッシュ解析用のシンボルは含まれません。
+
+更新版を提出する際は `Package.appxmanifest` のパッケージバージョンを引き上げ、4 番目の値は `0` のままにします。提出前に、別途テスト用に署名した Release パッケージで、クリーンな Windows 環境での起動と主要機能を確認してください。
+
 ---
 
 ## ライセンス
